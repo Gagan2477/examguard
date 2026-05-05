@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Classroom Cheating Detection Demo</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <div id="toastRegion" class="toastRegion" aria-live="polite" aria-atomic="true"></div>
+      <header class="header">
+        <div class="title">
+          <div class="product">Cheating Detection</div>
+          <div class="subtitle">Webcam demo • seat-map identification</div>
+        </div>
+        <div class="status">
+          <div id="serverStatus" class="pill pill-gray">Disconnected</div>
+          <div id="runStatus" class="pill pill-gray">Run: stopped</div>
+        </div>
+      </header>
+
+      <main class="grid">
+        <section class="panel">
+          <div class="panelHeader">
+            <div class="panelTitle">Live</div>
+            <div class="panelActions">
+              <button id="btnStart" class="btn btn-primary">Start run</button>
+              <button id="btnStop" class="btn btn-secondary" disabled>Stop</button>
+              <select id="profileSelect" class="select" title="Runtime profile">
+                <option value="fast">fast</option>
+                <option value="balanced" selected>balanced</option>
+                <option value="strict">strict</option>
+              </select>
+              <button id="btnApplyProfile" class="btn btn-tertiary">Apply profile</button>
+            </div>
+          </div>
+          <div class="videoWrap">
+            <img id="video" class="video" src="/api/video" alt="Live video" />
+          </div>
+          <div class="hint">Score above 50 is red risk, all other scores are green safe.</div>
+        </section>
+
+        <section class="panel">
+          <div class="panelHeader">
+            <div class="panelTitle">Seats</div>
+            <div class="panelActions">
+              <a class="btn btn-tertiary" href="/static/calibration.html">Calibration</a>
+              <button id="btnExport" class="btn btn-tertiary" disabled>Export report</button>
+            </div>
+          </div>
+          <div id="seatList" class="seatList"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panelHeader">
+            <div class="panelTitle">Performance</div>
+            <div class="panelActions">
+              <div class="smallMuted">Live runtime diagnostics</div>
+            </div>
+          </div>
+          <div id="perfBox" class="perfBox"></div>
+        </section>
+
+        <section class="panel panelWide">
+          <div class="panelHeader">
+            <div class="panelTitle">Event timeline</div>
+            <div class="panelActions">
+              <select id="filterType" class="select">
+                <option value="">All events</option>
+              </select>
+              <input id="filterQuery" class="input" placeholder="Filter by seat/name/roll…" />
+              <button id="btnClear" class="btn btn-tertiary">Clear</button>
+            </div>
+          </div>
+          <div id="timeline" class="timeline"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
+

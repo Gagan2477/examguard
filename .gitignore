@@ -1,0 +1,20 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Runtime artifacts
+runs/
+*.log
+*.tmp
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Model/download caches
+models/*.task
+yolov8*.pt

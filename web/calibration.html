@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Seat calibration</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+    <style>
+      .calWrap { padding: 18px; max-width: 1200px; margin: 0 auto; }
+      .calGrid { display: grid; grid-template-columns: 1.7fr 1fr; gap: 14px; }
+      .stage { position: relative; width: 100%; background: rgba(0,0,0,0.15); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; overflow: hidden; }
+      #snap { width: 100%; display: block; }
+      #overlay { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+      .list { padding: 12px; display: grid; gap: 10px; }
+      .small { font-size: 12px; color: var(--muted); }
+      .row { display: flex; gap: 8px; flex-wrap: wrap; }
+      .row .input { width: 100%; }
+      .seatItem { border: 1px solid rgba(255,255,255,0.08); background: rgba(0,0,0,0.12); border-radius: 12px; padding: 10px; }
+      .seatItem b { display: inline-block; min-width: 64px; }
+    </style>
+  </head>
+  <body>
+    <div class="calWrap">
+      <header class="header">
+        <div class="title">
+          <div class="product">Seat calibration</div>
+          <div class="subtitle">Draw seat rectangles on a snapshot • save to config</div>
+        </div>
+        <div class="panelActions">
+          <a class="btn btn-tertiary" href="/">Back</a>
+          <button id="btnSnap" class="btn btn-primary">Capture snapshot</button>
+          <button id="btnSuggest" class="btn btn-tertiary" disabled>Auto suggest seats</button>
+          <button id="btnAutoFitAll" class="btn btn-tertiary" disabled>Auto-fit all</button>
+          <button id="btnSave" class="btn btn-secondary" disabled>Save seat map</button>
+        </div>
+      </header>
+
+      <div class="calGrid">
+        <section class="panel">
+          <div class="panelHeader">
+            <div class="panelTitle">Snapshot</div>
+            <div class="panelActions">
+              <div class="small">Drag to draw a seat rectangle. Press Delete to remove selected.</div>
+            </div>
+          </div>
+          <div style="padding:12px">
+            <div class="stage">
+              <img id="snap" alt="snapshot" />
+              <canvas id="overlay"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panelHeader">
+            <div class="panelTitle">Seats</div>
+            <div class="panelActions">
+              <button id="btnClear" class="btn btn-tertiary">Clear</button>
+            </div>
+          </div>
+          <div id="seats" class="list"></div>
+        </section>
+      </div>
+    </div>
+
+    <script src="/static/calibration.js"></script>
+  </body>
+</html>
+
